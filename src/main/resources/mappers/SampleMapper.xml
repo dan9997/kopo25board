@@ -6,4 +6,10 @@
     <select id="findAll" resultType="Sample">
         SELECT * FROM sample
     </select>
+    <select id="findById" resultType="Sample">
+        SELECT * FROM sample WHERE id = #{id}
+    </select>
+    <select id="findAllByTitle" resultType="Sample">
+        SELECT * FROM sample WHERE title = #{title}
+    </select>
 </mapper>
