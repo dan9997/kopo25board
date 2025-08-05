@@ -1,7 +1,6 @@
-package kr.ac.kopor.ctc.kopo25.board.reoository;
+package kr.ac.kopor.ctc.kopo25.board.repository;
 
 import kr.ac.kopor.ctc.kopo25.board.domain.Sample;
-import kr.ac.kopor.ctc.kopo25.board.repository.SampleMapper;
 import org.apache.ibatis.session.RowBounds;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;

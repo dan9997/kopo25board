@@ -30,7 +30,13 @@ public class Sample {
 
 
 
-
+    @Override
+    public String toString() {
+        return "Sample{" +
+                "id=" + id +
+                ", title='" + title + '\'' +
+                '}';
+    }
 
 
 

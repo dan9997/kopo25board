@@ -1,8 +1,6 @@
-package kr.ac.kopor.ctc.kopo25.board.reoository;
+package kr.ac.kopor.ctc.kopo25.board.repository;
 
 import kr.ac.kopor.ctc.kopo25.board.domain.Sample;
-import kr.ac.kopor.ctc.kopo25.board.repository.SampleRepository;
-import kr.ac.kopor.ctc.kopo25.board.repository.SampleSpecs;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -10,7 +8,6 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
