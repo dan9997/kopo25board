@@ -1,46 +1,38 @@
+// src/main/java/kr/ac/kopor/ctc/kopo25/board/service/SampleServiceI.java
 package kr.ac.kopor.ctc.kopo25.board.service;
 
-import jakarta.persistence.Cacheable;
-import kr.ac.kopor.ctc.kopo25.board.repository.SampleRepository;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 
-
-
-
 @Service
-public class SampleServiceI {
-    @Autowired
-    private SampleRepository sampleRepository;
+public class SampleServiceI implements SampleService {
 
-  /*  @Override
-    public void testNoTransactional() {
-        Sample sample = sampleRepository.findById(1L).get();
-        sample.setTitle("update1");
-        sampleRepository.save(sample);
-
-        throw new RuntimeException("No transactional test");
-    }
-
-    @Transactional
     @Override
-    public void testTransactional() {
-        Sample sample = sampleRepository.findById(1L).get();
-        sample.setTitle("update1");
-        sampleRepository.save(sample);
-
-        throw new RuntimeException("Transactional test");
-    }
-    */
-    @Override
-    public String TestNoCache(Long id){
-        sleep(300);
+    public String testNoCache(Long id) {
+        sleep(3);
         return "NoCache";
     }
 
-    @Cacheable(value="sample", key="id")
-    public String TestCache(Long id){
-        sleep(300);
+    @Override
+    @Cacheable(value = "sample", key = "#id")
+    public String testCache(Long id) {
+        sleep(3);
         return "Cache";
+    }
+
+    @Override
+    @CacheEvict(value = "sample", key = "#id")
+    public void testCacheClear(Long id) {
+
+        System.out.println(id + "번 캐시를 지웁니다.");
+    }
+
+    private void sleep(int second) {
+        try {
+            Thread.sleep(second * 1000L);
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
     }
 }

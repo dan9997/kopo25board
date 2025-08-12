@@ -1,14 +1,8 @@
+// src/main/java/kr/ac/kopor/ctc/kopo25/board/service/SampleService.java
 package kr.ac.kopor.ctc.kopo25.board.service;
 
-import jakarta.transaction.Transactional;
-import kr.ac.kopor.ctc.kopo25.board.domain.Sample;
-
 public interface SampleService {
-/*    void testNoTransactional();
-    void testTransactional();*/
-
-    String TestNoCache(Long id);
-    String TestCache(Long id);
+    String testNoCache(Long id);
+    String testCache(Long id);
     void testCacheClear(Long id);
 }
-
