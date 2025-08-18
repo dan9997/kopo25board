@@ -10,6 +10,8 @@ import kr.ac.kopor.ctc.kopo25.board.web.dto.PostResponseDto;
 import kr.ac.kopor.ctc.kopo25.board.web.dto.PostSaveRequestDto;
 import kr.ac.kopor.ctc.kopo25.board.web.dto.PostUpdateRequestDto;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -46,6 +48,11 @@ public class PostService {
         return postRepository.findAll().stream()
                 .map(PostResponseDto::new)
                 .collect(Collectors.toList());
+    }
+
+    @Transactional(readOnly = true)
+    public Page<PostResponseDto> findAll(Pageable pageable) {
+        return postRepository.findAll(pageable).map(PostResponseDto::new);
     }
 
     @Transactional

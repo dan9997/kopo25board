@@ -5,6 +5,8 @@ import kr.ac.kopor.ctc.kopo25.board.web.dto.PostResponseDto;
 import kr.ac.kopor.ctc.kopo25.board.web.dto.PostSaveRequestDto;
 import kr.ac.kopor.ctc.kopo25.board.web.dto.PostUpdateRequestDto;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -25,8 +27,8 @@ public class PostController {
     }
 
     @GetMapping
-    public ResponseEntity<List<PostResponseDto>> findAllPosts() {
-        return ResponseEntity.ok(postService.findAll());
+    public ResponseEntity<Page<PostResponseDto>> findAllPosts(Pageable pageable) {
+        return ResponseEntity.ok(postService.findAll(pageable));
     }
 
     @GetMapping("/{id}")

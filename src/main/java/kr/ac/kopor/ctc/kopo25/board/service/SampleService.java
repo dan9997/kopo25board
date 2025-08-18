@@ -5,4 +5,6 @@ public interface SampleService {
     String testNoCache(Long id);
     String testCache(Long id);
     void testCacheClear(Long id);
+    void testNoTransactional();
+    void testTransactional();
 }
